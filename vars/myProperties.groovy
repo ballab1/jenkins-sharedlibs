@@ -2,11 +2,11 @@
 
 def call()
 {
-    if (fileExists('build.sh')) {
-        sh './build.sh -e'
+    if (fileExists('invoke.sh')) {
+        sh './invoke.sh create_env'
     }
     else {
-        sh 'build.sh -e'
+        sh 'invoke.sh create_env'
     }
     Properties propvals = new Properties()
     def props = readProperties file: '.env'
